@@ -10,6 +10,16 @@ A simple plugin that lets editors choose a predefined stylesheet for each artist
 
 Marketing managers often need to give individual pages a unique presentation. Changing the theme affects the whole site, and writing custom CSS is out of reach for most editors. The Stylesheet Selector plugin adds a style dropdown to each artist page. The editor picks a style, and the plugin loads only that stylesheet on the front end.
 
+## Current Status
+
+- Registration milestone complete: the plugin installs and activates in WordPress.
+- The final feature (ACF field, stylesheet loading, and the three styles) is not implemented yet.
+
+## Installation
+
+1. Upload the project ZIP through Plugins > Add New > Upload Plugin.
+2. Install and activate "Stylesheet Selector".
+
 ## Features
 
 - Uses an ACF Select field ("Page Style") on the `artist` Custom Post Type
@@ -34,6 +44,15 @@ The editor opens an artist page, chooses a style from the "Page Style" dropdown 
 - `wp_enqueue_style()` loads only the matching file from the `styles/` folder.
 - Each stylesheet uses CSS variables and a different layout, scoped to the `.artist-page` wrapper.
 
+## Current File Structure
+
+```
+stylesheet-selector/
+├── README.md                  Project plan and status
+├── .gitignore                 Keeps local files, secrets, logs, and ZIPs out of Git
+└── stylesheet-selector.php    Main plugin file: plugin header and ABSPATH guard only
+```
+
 ## Planned File Structure
 
 ```
@@ -48,13 +67,24 @@ stylesheet-selector/
 
 ## Project Milestones
 
-- [ ] Write the project plan in README.md
+- [x] Write the project plan in README.md
 - [ ] Create the ACF field group (Select field on the artist post type)
-- [ ] Create the plugin file and activate it in WordPress
+- [x] Create the plugin file and activate it in WordPress
 - [ ] Add the enqueue logic and confirm the correct file loads
 - [ ] Build classic.css, dark.css, and bold.css
 - [ ] Test all three styles, the fallback, and mobile layouts
 - [ ] Commit and push the finished plugin
+
+## Testing
+
+- WordPress version tested: 7.1.5
+- Plugin activates without errors: Yes, tested on a local practice site
+- Clean install from ZIP on a second site: Pending
+- Known issues: None
+
+## Next Milestone
+
+Create the ACF field group (Select field `artist_style` on the `artist` post type).
 
 ## Questions and Challenges
 
@@ -71,3 +101,6 @@ stylesheet-selector/
 - [is_singular()](https://developer.wordpress.org/reference/functions/is_singular/)
 - [ACF get_field()](https://www.advancedcustomfields.com/resources/get_field/)
 - [plugin_dir_url()](https://developer.wordpress.org/reference/functions/plugin_dir_url/)
+- [Plugin header requirements](https://developer.wordpress.org/plugins/plugin-basics/header-requirements/)
+
+The plugin header and `ABSPATH` guard in `stylesheet-selector.php` follow COSW 240 course starter code.
