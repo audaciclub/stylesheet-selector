@@ -74,6 +74,24 @@ stylesheet-selector/
 - [ ] Build classic.css, dark.css, and bold.css
 - [ ] Test all three styles, the fallback, and mobile layouts
 - [ ] Commit and push the finished plugin
+## Alpha Status
+
+**What works**
+- The plugin activates without errors
+- A "Page Style" select field (Classic, Dark, Bold) appears in the sidebar of every artist
+- The plugin loads only the chosen stylesheet, and only on single artist pages
+- An allowlist check falls back to Classic when the value is empty or invalid
+- Dark restyles the artist page using the theme's color variables
+- Tested on the local site and the live site
+
+**Placeholders**
+- Bold only rounds the buttons for now
+- Classic has no file yet, so it shows the theme's default look
+
+**Known bugs and gaps**
+- Mobile layouts are not tested yet
+- Dark was checked on one artist page only
+- The ACF field group is built in the WordPress admin, so it is not stored in this repo and must be recreated on a new site
 
 ## Testing
 
@@ -102,5 +120,9 @@ Create the ACF field group (Select field `artist_style` on the `artist` post typ
 - [ACF get_field()](https://www.advancedcustomfields.com/resources/get_field/)
 - [plugin_dir_url()](https://developer.wordpress.org/reference/functions/plugin_dir_url/)
 - [Plugin header requirements](https://developer.wordpress.org/plugins/plugin-basics/header-requirements/)
+- [plugin_dir_path()](https://developer.wordpress.org/reference/functions/plugin_dir_path/)
+- [PHP in_array()](https://www.php.net/manual/en/function.in-array.php)
+- [PHP function_exists()](https://www.php.net/manual/en/function.function-exists.php)
+
 
 The plugin header and `ABSPATH` guard in `stylesheet-selector.php` follow COSW 240 course starter code.
