@@ -1,0 +1,27 @@
+/* Dark: overrides the theme tokens only; --ink stays dark. */
+.artist-page {
+	--surface: #0e0f19;
+	--text: #f4f6f7;
+	--muted: #aab1b8;
+	color: var(--text);
+}
+
+/* Elements that used dark ink on a light surface */
+.artist-page .chip,
+.artist-page .pnav a {
+	color: var(--text);
+	border-color: var(--text);
+}
+
+.artist-page .chip:hover {
+	background: var(--text);
+	color: var(--surface);
+}
+
+/* Red on dark is too low-contrast */
+.artist-page .profile__aff {
+	color: var(--accent);
+}
+.artist-page .profile__name {
+	color: var(--text);
+}
