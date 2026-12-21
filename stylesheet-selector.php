@@ -18,7 +18,7 @@ function ssel_enqueue_style() {
 		return;
 	}
 
-	$allowed = array( 'classic', 'dark' );
+	$allowed = array( 'classic', 'dark', 'bold' );
 	$style   = function_exists( 'get_field' ) ? get_field( 'artist_style' ) : 'classic';
 
 	if ( ! in_array( $style, $allowed, true ) ) {
