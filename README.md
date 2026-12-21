@@ -1,128 +1,49 @@
-# COSW 240 Stylesheet Selector
+# Stylesheet Selector
 
-A simple plugin that lets editors choose a predefined stylesheet for each artist page, so every artist can have a distinct look without changing the theme or writing code.
+Stylesheet Selector is a WordPress plugin that adds a "Page Style" dropdown to each artist page. The editor chooses Classic, Dark or Bold, and the plugin loads only that stylesheet on the front end. Every artist can have a distinct look with the same content and no code. Built for COSW 240.
 
-**Type:** Plugin
-**Author:** Lauren A. Ball
-**Course:** COSW 240
+**Version:** 1.0.0
 
-## Overview
+## Styles
 
-Marketing managers often need to give individual pages a unique presentation. Changing the theme affects the whole site, and writing custom CSS is out of reach for most editors. The Stylesheet Selector plugin adds a style dropdown to each artist page. The editor picks a style, and the plugin loads only that stylesheet on the front end.
+| Style | Look |
+|---|---|
+| Classic (default) | The theme's normal look. No extra stylesheet loads. |
+| Dark | Ink surface, light text, high-contrast chips and tabs. |
+| Bold | Lime surface, red accent, oversized angled name, tilted tiles, hard offset shadows. |
 
-## Current Status
+## Requirements
 
-- Registration milestone complete: the plugin installs and activates in WordPress.
-- The final feature (ACF field, stylesheet loading, and the three styles) is not implemented yet.
+- WordPress 6.3 or later
+- The Audaci child theme with the `artist` custom post type (the plugin loads after the theme's `audaci-artist` stylesheet)
+- Advanced Custom Fields (free version)
 
 ## Installation
 
-1. Upload the project ZIP through Plugins > Add New > Upload Plugin.
-2. Install and activate "Stylesheet Selector".
+1. Download the zip from the [v1.0.0 release](RELEASE-URL-HERE).
+2. If the folder inside is named `stylesheet-selector-1.0.0`, rename it to `stylesheet-selector` and zip it again.
+3. In WordPress, go to Plugins > Add New > Upload Plugin, upload the zip, and activate it.
+4. Install and activate Advanced Custom Fields.
+5. Go to ACF > Tools > Import Field Groups and upload `acf-field-group.json` from this repo.
 
-## Features
+## Usage
 
-- Uses an ACF Select field ("Page Style") on the `artist` Custom Post Type
-- Offers three predefined styles: Classic, Dark, and Bold
-- Loads only the selected stylesheet on that artist's page
-- Falls back to Classic if no style is chosen or the value is invalid
-- Keeps content identical across styles: same CPT, same ACF fields, same template
+1. Edit any artist page.
+2. In the sidebar, choose a style from the **Page Style** dropdown: Classic, Dark or Bold.
+3. Click Update. Visitors now see that style.
 
-## How It Will Work
+**Classic is the default.** If no style is chosen, the value is invalid, or ACF is deactivated, the page uses Classic: the theme's normal look, with no extra stylesheet loaded.
 
-### For the User
+## How it works
 
-The editor opens an artist page, chooses a style from the "Page Style" dropdown in the sidebar, and clicks Update. On the front end, visitors see the same content presented in the chosen style.
+- Runs only on single artist pages (`is_singular( 'artist' )`).
+- Reads the `artist_style` ACF field and checks it against an allowlist (`classic`, `dark`, `bold`).
+- Loads only the matching file from `styles/`. Each style changes color and shape through the theme's design tokens, so the markup and content stay identical.
 
-### Behind the Scenes
+## Screenshot
 
-- An ACF field group attaches a Select field named `artist_style` to the `artist` post type. Choices are `classic`, `dark`, and `bold`.
-- The main PHP file hooks into `wp_enqueue_scripts`.
-- The hook runs only on single artist pages, using `is_singular( 'artist' )`.
-- `get_field( 'artist_style' )` reads the saved value.
-- The value is checked against an allowlist. Anything invalid falls back to `classic`.
-- `wp_enqueue_style()` loads only the matching file from the `styles/` folder.
-- Each stylesheet uses CSS variables and a different layout, scoped to the `.artist-page` wrapper.
+![An artist page in the Bold style](screenshots/bold.png)
 
-## Current File Structure
+## Author
 
-```
-stylesheet-selector/
-├── README.md                  Project plan and status
-├── .gitignore                 Keeps local files, secrets, logs, and ZIPs out of Git
-└── stylesheet-selector.php    Main plugin file: plugin header and ABSPATH guard only
-```
-
-## Planned File Structure
-
-```
-stylesheet-selector/
-├── README.md
-├── stylesheet-selector.php
-└── styles/
-    ├── classic.css
-    ├── dark.css
-    └── bold.css
-```
-
-## Project Milestones
-
-- [x] Write the project plan in README.md
-- [ ] Create the ACF field group (Select field on the artist post type)
-- [x] Create the plugin file and activate it in WordPress
-- [ ] Add the enqueue logic and confirm the correct file loads
-- [ ] Build classic.css, dark.css, and bold.css
-- [ ] Test all three styles, the fallback, and mobile layouts
-- [ ] Commit and push the finished plugin
-## Alpha Status
-
-**What works**
-- The plugin activates without errors
-- A "Page Style" select field (Classic, Dark, Bold) appears in the sidebar of every artist
-- The plugin loads only the chosen stylesheet, and only on single artist pages
-- An allowlist check falls back to Classic when the value is empty or invalid
-- Dark restyles the artist page using the theme's color variables
-- Tested on the local site and the live site
-
-**Placeholders**
-- Bold only rounds the buttons for now
-- Classic has no file yet, so it shows the theme's default look
-
-**Known bugs and gaps**
-- Mobile layouts are not tested yet
-- Dark was checked on one artist page only
-- The ACF field group is built in the WordPress admin, so it is not stored in this repo and must be recreated on a new site
-
-## Testing
-
-- WordPress version tested: 7.1.5
-- Plugin activates without errors: Yes, tested on a local practice site
-- Clean install from ZIP on a second site: Pending
-- Known issues: None
-
-## Next Milestone
-
-Create the ACF field group (Select field `artist_style` on the `artist` post type).
-
-## Questions and Challenges
-
-- How do I load only the selected stylesheet instead of all three?
-- What does the allowlist protect against?
-- What happens if ACF is deactivated?
-- How different can the three styles look when the markup is identical?
-
-## Resources
-
-- [wp_enqueue_style()](https://developer.wordpress.org/reference/functions/wp_enqueue_style/)
-- [wp_enqueue_scripts hook](https://developer.wordpress.org/reference/hooks/wp_enqueue_scripts/)
-- [Including CSS and JavaScript](https://developer.wordpress.org/themes/basics/including-css-javascript/)
-- [is_singular()](https://developer.wordpress.org/reference/functions/is_singular/)
-- [ACF get_field()](https://www.advancedcustomfields.com/resources/get_field/)
-- [plugin_dir_url()](https://developer.wordpress.org/reference/functions/plugin_dir_url/)
-- [Plugin header requirements](https://developer.wordpress.org/plugins/plugin-basics/header-requirements/)
-- [plugin_dir_path()](https://developer.wordpress.org/reference/functions/plugin_dir_path/)
-- [PHP in_array()](https://www.php.net/manual/en/function.in-array.php)
-- [PHP function_exists()](https://www.php.net/manual/en/function.function-exists.php)
-
-
-The plugin header and `ABSPATH` guard in `stylesheet-selector.php` follow COSW 240 course starter code.
+Lauren A. Ball | [YOUR-SITE-URL](YOUR-SITE-URL)
