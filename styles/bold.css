@@ -1,40 +1,94 @@
-/* Bold: heavier borders, hard offset shadows, square shapes, larger angled name. */
-.artist-page .profile__name {
-	font-size: clamp(3.4rem, 17.5vw, 5rem);
-	transform: skewX(-6deg);
-	transform-origin: left bottom;
+/* Bold: loud lime surface, red accent, offset-shadow name, tilted blocks. */
+.artist-page {
+	--surface: var(--lime);
+	--accent: var(--red);
+	--active: var(--ink);
+	--muted: var(--ink);
 }
 
-.artist-page .avatar,
+/* Type */
+.artist-page .profile__name {
+	font-size: clamp(3.6rem, 19vw, 5.6rem);
+	color: var(--ink);
+	text-shadow: 4px 4px 0 var(--red);
+	transform: skewX(-8deg);
+	transform-origin: left bottom;
+}
+.artist-page .profile__aff {
+	color: var(--ink);
+	font-weight: 800;
+}
+
+/* Shapes */
+.artist-page .avatar {
+	border-radius: 0;
+	transform: rotate(-4deg);
+}
 .artist-page .collabs__stack li {
 	border-radius: 0;
 }
+.artist-page .collabs__stack li:nth-child(2) {
+	--ring: var(--ink);
+}
 
+/* Chips, status, tabs: white blocks with hard shadows */
 .artist-page .chip,
 .artist-page .status,
 .artist-page .pnav a:not([aria-current="page"]) {
 	border: 3px solid var(--ink);
-	box-shadow: 4px 4px 0 var(--ink);
+	box-shadow: 5px 5px 0 var(--ink);
+}
+.artist-page .chip,
+.artist-page .pnav a:not([aria-current="page"]) {
+	background: #fff;
+}
+.artist-page .status {
+	color: #fff;
+}
+.artist-page .chip:hover,
+.artist-page .pnav a:not([aria-current="page"]):hover {
+	background: var(--ink);
+	color: var(--lime);
+	transform: translate(-3px, -3px);
+	box-shadow: 8px 8px 0 var(--red);
 }
 
+/* Release tiles: tilted, alternating */
 .artist-page .tile {
 	border: 3px solid var(--ink);
 }
 .artist-page .tile:not(.tile--latest) {
 	box-shadow: 5px 5px 0 var(--ink);
 }
+.artist-page .grid li:nth-child(odd) .tile {
+	transform: rotate(-2deg);
+}
+.artist-page .grid li:nth-child(even) .tile {
+	transform: rotate(2deg);
+}
+.artist-page .grid li:nth-child(n) .tile:hover {
+	transform: rotate(0) scale(1.05);
+	z-index: 3;
+}
 
-.artist-page .chip:hover,
-.artist-page .pnav a:not([aria-current="page"]):hover {
+/* Bottom block: accent is red now, so fix the text on it */
+.artist-page .cta,
+.artist-page .cta h2 {
+	color: #fff;
+}
+.artist-page .cta .btn:hover {
 	background: var(--lime);
 	color: var(--ink);
-	transform: translate(-2px, -2px);
-	box-shadow: 6px 6px 0 var(--ink);
+}
+.artist-page .more h2,
+.artist-page .more a:hover {
+	color: var(--lime);
 }
 
 @media (prefers-reduced-motion: no-preference) {
 	.artist-page .chip,
-	.artist-page .pnav a {
-		transition: transform 0.1s, box-shadow 0.1s;
+	.artist-page .pnav a,
+	.artist-page .tile {
+		transition: transform 0.12s, box-shadow 0.12s;
 	}
 }
