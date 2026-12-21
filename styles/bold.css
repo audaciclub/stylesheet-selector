@@ -1,0 +1,40 @@
+/* Bold: heavier borders, hard offset shadows, square shapes, larger angled name. */
+.artist-page .profile__name {
+	font-size: clamp(3.4rem, 17.5vw, 5rem);
+	transform: skewX(-6deg);
+	transform-origin: left bottom;
+}
+
+.artist-page .avatar,
+.artist-page .collabs__stack li {
+	border-radius: 0;
+}
+
+.artist-page .chip,
+.artist-page .status,
+.artist-page .pnav a:not([aria-current="page"]) {
+	border: 3px solid var(--ink);
+	box-shadow: 4px 4px 0 var(--ink);
+}
+
+.artist-page .tile {
+	border: 3px solid var(--ink);
+}
+.artist-page .tile:not(.tile--latest) {
+	box-shadow: 5px 5px 0 var(--ink);
+}
+
+.artist-page .chip:hover,
+.artist-page .pnav a:not([aria-current="page"]):hover {
+	background: var(--lime);
+	color: var(--ink);
+	transform: translate(-2px, -2px);
+	box-shadow: 6px 6px 0 var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.artist-page .chip,
+	.artist-page .pnav a {
+		transition: transform 0.1s, box-shadow 0.1s;
+	}
+}
