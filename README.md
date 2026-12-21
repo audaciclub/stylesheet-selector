@@ -43,7 +43,11 @@ Stylesheet Selector is a WordPress plugin that adds a "Page Style" dropdown to e
 ## Screenshot
 
 ![An artist page in the Bold style](screenshots/bold.png)
+[An artist page in the Bold style](screenshots/classic.png)
+[An artist page in the Bold style](screenshots/dark.png)
+
+
 
 ## Author
 
-Lauren A. Ball | [YOUR-SITE-URL](YOUR-SITE-URL)
+Lauren A. Ball | [YOUR-SITE-URL](alexg274.sg-host.com/)
